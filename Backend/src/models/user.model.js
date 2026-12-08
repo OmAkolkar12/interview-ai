@@ -1,22 +1,25 @@
-const mongoose = require('mongoose');
+const mongoose = require("mongoose")
+
 
 const userSchema = new mongoose.Schema({
     username: {
         type: String,
-        unique:[true,"Username already exists"],
-        required: [true, "Username is required"]
+        unique: [ true, "username already taken" ],
+        required: true,
     },
+
     email: {
         type: String,
-        unique:[true,"Email already exists"],
-        required: [true, "Email is required"]
+        unique: [ true, "Account already exists with this email address" ],
+        required: true,
     },
-    password: { 
+
+    password: {
         type: String,
-        required: [true, "Password is required"]
+        required: true
     }
-}); 
+})
 
-const User = mongoose.model('User', userSchema);
+const userModel = mongoose.model("users", userSchema)
 
-module.exports = User;
+module.exports = userModel
